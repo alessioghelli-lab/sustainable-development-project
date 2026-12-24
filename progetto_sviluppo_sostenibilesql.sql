@@ -1,5 +1,5 @@
 -- ============================================================================
--- PROGETTO: CONFRONTO TRA PAESI SU SVILUPPO SOSTENIBILE (versione 2)
+-- PROGETTO: CONFRONTO TRA PAESI SU SVILUPPO SOSTENIBILE 
 -- Fonti: Global Country Information Dataset 2023 (staging_countries_2023)
 --        Global Data on Sustainable Energy 2000-2020 (staging_sustainable_energy)
 -- Database: PostgreSQL
