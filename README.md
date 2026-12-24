@@ -31,8 +31,8 @@ Correlazione non significa causalità: reddito, acqua, igiene e sanità possono 
 | File | Descrizione |
 |---|---|
 | `progetto_sviluppo_sostenibile_v2.sql` | Script completo, con obiettivo, risultato atteso e commento per le analisi |
+| `Poca corrente, troppe morti infantili.pdf` | Report in 10 slide |
 | `presentazione_corso.pdf` | Presentazione del progetto per il corso |
-| `presentazione_portfolio.pdf` | Report in 10 slide |
 
 ## Dati
 
