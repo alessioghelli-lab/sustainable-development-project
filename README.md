@@ -1,103 +1,103 @@
-# Poca corrente, troppe morti infantili
+# Too little power, too many infant deaths
 
-Confronto tra Paesi su elettricità, mortalità infantile, istruzione e aspettativa di vita, con PostgreSQL.
+A cross-country comparison of electricity, infant mortality, education and life expectancy, built with PostgreSQL.
 
-**Autore:** Alessio Ghelli · [github.com/alessioghelli-lab](https://github.com/alessioghelli-lab)
+**Author:** Alessio Ghelli · [github.com/alessioghelli-lab](https://github.com/alessioghelli-lab)
 
-## Domande di ricerca
+## Research questions
 
-Le quattro domande vengono dalla traccia del corso.
+The four questions come from the course brief.
 
-### 1. Quali Paesi si distinguono per energia rinnovabile ed emissioni di CO₂?
+### 1. Which countries stand out for renewable energy and CO₂ emissions?
 
-- **Rinnovabili (2019):** prime Somalia (95%), Repubblica Centrafricana (91%) e Uganda (90%). La quota include la biomassa tradizionale (legna, carbone di legna): un valore alto non significa per forza sostenibilità.
-- **CO₂ totale:** primi Cina e Stati Uniti.
-- **CO₂ pro capite:** primi Qatar (36,5 t per abitante), Trinidad e Tobago (31,5 t) e Kuwait (23,5 t).
+- **Renewables (2019):** Somalia (95%), Central African Republic (91%) and Uganda (90%) come first. The share includes traditional biomass (firewood, charcoal), so a high value does not necessarily mean sustainability.
+- **Total CO₂:** China and the United States come first.
+- **CO₂ per capita:** Qatar (36.5 t per person), Trinidad and Tobago (31.5 t) and Kuwait (23.5 t) come first.
 
-*Query 1A, 1B, 1C*
+*Queries 1A, 1B, 1C*
 
-### 2. Quali Paesi sono meglio o peggio piazzati in sanità ed educazione?
+### 2. Which countries rank best and worst for health and education?
 
-- **Aspettativa di vita più alta:** San Marino (85,4 anni), Giappone (84,2), Svizzera (83,6).
-- **Aspettativa di vita più bassa:** Repubblica Centrafricana (52,8 anni), Lesotho (53,7), Ciad (54,0).
-- **Iscrizione universitaria:** 3,0% in Repubblica Centrafricana contro 63,2% in Giappone.
+- **Highest life expectancy:** San Marino (85.4 years), Japan (84.2), Switzerland (83.6).
+- **Lowest life expectancy:** Central African Republic (52.8 years), Lesotho (53.7), Chad (54.0).
+- **University enrolment:** 3.0% in the Central African Republic against 63.2% in Japan.
 
-*Query 2A, 2B*
+*Queries 2A, 2B*
 
-### 3. Esistono correlazioni tra sanità, educazione ed economia?
+### 3. Are health, education and the economy correlated?
 
-| Relazione | Correlazione (r) |
+| Relationship | Correlation (r) |
 |---|---|
-| PIL pro capite e aspettativa di vita | +0,62 |
-| Logaritmo del PIL pro capite e aspettativa di vita | +0,83 |
-| Iscrizione universitaria e aspettativa di vita | +0,72 |
-| Mortalità infantile e aspettativa di vita | -0,93 |
-| Accesso all'elettricità e mortalità infantile (167 Paesi) | -0,82 |
-| Accesso all'elettricità e aspettativa di vita | +0,82 |
-| Accesso all'elettricità e iscrizione universitaria | +0,60 |
+| GDP per capita and life expectancy | +0.62 |
+| Log of GDP per capita and life expectancy | +0.83 |
+| University enrolment and life expectancy | +0.72 |
+| Infant mortality and life expectancy | -0.93 |
+| Access to electricity and infant mortality (167 countries) | -0.82 |
+| Access to electricity and life expectancy | +0.82 |
+| Access to electricity and university enrolment | +0.60 |
 
-**A parità di reddito** (correlazione parziale), il legame tra elettricità e mortalità infantile scende da -0,82 a -0,58: resta, ma si riduce.
+**Controlling for income** (partial correlation), the link between electricity and infant mortality drops from -0.82 to -0.58: it is still there, but weaker.
 
-Correlazione non significa causalità.
+Correlation is not causation.
 
-*Query 3, 5 (premessa), 7, 9*
+*Queries 3, 5 (premise), 7, 9*
 
-### 4. Come si sono evoluti questi indicatori nel tempo?
+### 4. How did these indicators change over time?
 
-Il confronto nel tempo riguarda i dati sull'energia, gli unici con una serie storica.
+The comparison over time uses the energy data, the only dataset with a time series.
 
-- **Accesso all'elettricità:** la media tra Paesi sale dal 73,1% (2000) all'84,8% (2019).
-- **Rinnovabili:** la media scende dal 34,5% al 31,3%. La quota cala in 96 Paesi, sale in 72 e resta invariata in 3.
+- **Access to electricity:** the cross-country average rose from 73.1% (2000) to 84.8% (2019).
+- **Renewables:** the average fell from 34.5% to 31.3%. The share fell in 96 countries, rose in 72 and was unchanged in 3.
 
-*Query 4A, 4B*
+*Queries 4A, 4B*
 
-## Dove intervenire
+## Where to act
 
-- Repubblica Centrafricana: mortalità infantile di 84,5 per 1.000 nati vivi (circa 1 bambino su 12).
-- Ciad: solo l'8,4% della popolazione ha accesso all'elettricità.
-- Nei due Paesi vivono insieme circa 18,7 milioni di persone senza elettricità.
+- Central African Republic: infant mortality of 84.5 per 1,000 live births (about 1 child in 12).
+- Chad: only 8.4% of the population has access to electricity.
+- Together, the two countries have about 18.7 million people without electricity.
 
-**Proposta:** partire da questi due Paesi, portando corrente affidabile prima di tutto a cliniche e ospedali.
+**Proposal:** start with these two countries, bringing reliable power to clinics and hospitals first.
 
-**Criterio scelto:** la gravità (accesso sotto il 30%, poi mortalità infantile), non il numero di persone. **Alternativa scartata:** la Nigeria, con 89,6 milioni di persone senza elettricità e mortalità di 75,7 per 1.000, ma accesso al 55,4%.
+**Chosen criterion:** severity (access below 30%, then infant mortality), not the number of people. **Alternative set aside:** Nigeria, with 89.6 million people without electricity and infant mortality of 75.7 per 1,000, but 55.4% access.
 
-**Perché intervenire:** dal 2000 al 2019 l'accesso è passato dal 6,0% al 14,3% in Repubblica Centrafricana e dal 3,2% all'8,4% in Ciad. Con lo stesso ritmo lineare mancherebbero circa 196 e 333 anni per arrivare al 100% (ordine di grandezza, non previsione). *Query 8*
+**Why act:** from 2000 to 2019 access went from 6.0% to 14.3% in the Central African Republic and from 3.2% to 8.4% in Chad. At the same linear pace it would take about 196 and 333 years to reach 100% (an order of magnitude, not a forecast). *Query 8*
 
-Correlazione non significa causalità: reddito, acqua, igiene e sanità possono incidere su entrambi i fenomeni.
+Correlation is not causation: income, water, hygiene and healthcare can affect both.
 
-## Contenuto del repository
+## Repository contents
 
-| File | Descrizione |
+| File | Description |
 |---|---|
-| `progetto_sviluppo_sostenibile_v2.sql` | Script completo, con obiettivo, risultato atteso e commento per le analisi |
-| `Poca corrente, troppe morti infantili.pdf` | Report in 12 slide |
+| `progetto_sviluppo_sostenibile_v2.sql` | Full SQL script; comments are in Italian |
+| `Too little power, too many infant deaths.pdf` | 12-slide report |
 
-## Dati
+## Data
 
 - [Global Country Information Dataset 2023](https://www.kaggle.com/datasets/nelgiriyewithana/countries-of-the-world-2023)
 - [Global Data on Sustainable Energy](https://www.kaggle.com/datasets/anshtanwar/global-data-on-sustainable-energy)
 
-I file originali non sono inclusi nel repository: si scaricano dai link sopra.
+The original files are not included in the repository: download them from the links above.
 
-## Come riprodurre l'analisi
+## How to reproduce the analysis
 
-1. Creare un database PostgreSQL.
-2. Importare i due CSV nelle tabelle `staging_countries_2023` e `staging_sustainable_energy`, con colonne di tipo testo e i nomi usati nello script.
-3. Eseguire `progetto_sviluppo_sostenibile_v2.sql`.
+1. Create a PostgreSQL database.
+2. Import the two CSV files into the tables `staging_countries_2023` and `staging_sustainable_energy`, with text columns and the names used in the script.
+3. Run `progetto_sviluppo_sostenibile_v2.sql`.
 
-## Metodo
+## Method
 
-1. **Ispezione** delle tabelle di partenza.
-2. **Pulizia** dei campi numerici e correzione di un nome illeggibile.
-3. **JOIN** per nome del Paese, con una tabella di corrispondenza per le grafie diverse: 170 Paesi abbinati su 195.
-4. **Analisi**: classifiche, serie storica 2000-2020, correlazioni.
+1. **Inspection** of the raw tables.
+2. **Cleaning** of numeric fields and fix of one unreadable country name.
+3. **JOIN** on country name, with a mapping table for different spellings: 170 of 195 countries matched.
+4. **Analysis:** rankings, 2000-2020 time series, correlations.
 
-Tecniche SQL: CTE, `JOIN`, funzioni finestra (`RANK`, `LAG`), `CORR`, `REGEXP_REPLACE`, viste.
+SQL techniques: CTEs, `JOIN`, window functions (`RANK`, `LAG`), `CORR`, `REGEXP_REPLACE`, views.
 
-## Limiti
+## Limitations
 
-- I dati sull'energia usati nel confronto tra Paesi sono del 2019. Nel 2020 la quota di rinnovabili è disponibile per un solo Paese.
-- Il dataset è etichettato 2023, ma alcuni indicatori possono riferirsi ad anni precedenti.
-- 25 Paesi non sono abbinati, tra cui Russia, Tanzania e Vietnam.
-- Le medie tra Paesi sono semplici, non pesate per popolazione.
-- La quota di rinnovabili include la biomassa tradizionale.
+- The energy data used in the cross-country comparison are from 2019. For 2020, the renewable share is available for one country only.
+- The dataset is labelled 2023, but some indicators may refer to earlier years.
+- 25 countries are not matched, including Russia, Tanzania and Vietnam.
+- Cross-country averages are simple, not weighted by population.
+- The renewable share includes traditional biomass.
