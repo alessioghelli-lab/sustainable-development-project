@@ -29,15 +29,18 @@ Le quattro domande vengono dalla traccia del corso.
 | Relazione | Correlazione (r) |
 |---|---|
 | PIL pro capite e aspettativa di vita | +0,62 |
+| Logaritmo del PIL pro capite e aspettativa di vita | +0,83 |
 | Iscrizione universitaria e aspettativa di vita | +0,72 |
 | Mortalità infantile e aspettativa di vita | -0,93 |
 | Accesso all'elettricità e mortalità infantile (167 Paesi) | -0,82 |
 | Accesso all'elettricità e aspettativa di vita | +0,82 |
 | Accesso all'elettricità e iscrizione universitaria | +0,60 |
 
+**A parità di reddito** (correlazione parziale), il legame tra elettricità e mortalità infantile scende da -0,82 a -0,58: resta, ma si riduce.
+
 Correlazione non significa causalità.
 
-*Query 3, 5 (premessa), 7*
+*Query 3, 5 (premessa), 7, 9*
 
 ### 4. Come si sono evoluti questi indicatori nel tempo?
 
@@ -55,6 +58,10 @@ Il confronto nel tempo riguarda i dati sull'energia, gli unici con una serie sto
 - Nei due Paesi vivono insieme circa 18,7 milioni di persone senza elettricità.
 
 **Proposta:** partire da questi due Paesi, portando corrente affidabile prima di tutto a cliniche e ospedali.
+
+**Criterio scelto:** la gravità (accesso sotto il 30%, poi mortalità infantile), non il numero di persone. **Alternativa scartata:** la Nigeria, con 89,6 milioni di persone senza elettricità e mortalità di 75,7 per 1.000, ma accesso al 55,4%.
+
+**Perché intervenire:** dal 2000 al 2019 l'accesso è passato dal 6,0% al 14,3% in Repubblica Centrafricana e dal 3,2% all'8,4% in Ciad. Con lo stesso ritmo lineare mancherebbero circa 196 e 333 anni per arrivare al 100% (ordine di grandezza, non previsione). *Query 8*
 
 Correlazione non significa causalità: reddito, acqua, igiene e sanità possono incidere su entrambi i fenomeni.
 
